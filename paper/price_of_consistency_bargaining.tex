@@ -1,0 +1,568 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tikz}
+\usepackage[hidelinks,hyperfootnotes=false,pdftitle={The Price of Consistency in Two-Player Bargaining: Proportional Gains, Surviving Agreements and the Choice of Scale},pdfauthor={Tohid Atashbar}]{hyperref}
+\usepackage{etoolbox}
+\DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}
+\DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}
+\DeclareTextCommandDefault{\textsection}{\ensuremath{\mathsection}}
+\DeclareTextCommandDefault{\textdagger}{\ensuremath{\dagger}}
+\DeclareTextCommandDefault{\textdaggerdbl}{\ensuremath{\ddagger}}
+\renewcommand{\baselinestretch}{1.213}
+\AtBeginEnvironment{table}{\renewcommand{\baselinestretch}{1}\selectfont}
+\AtBeginEnvironment{tabular}{\renewcommand{\baselinestretch}{1}\selectfont}
+\makeatletter
+\renewcommand\@biblabel[1]{}
+\renewenvironment{thebibliography}[1]{\section*{References}%
+  \list{}{\usecounter{enumiv}\setlength{\labelwidth}{0pt}\setlength{\labelsep}{0pt}\setlength{\leftmargin}{1.5em}%
+  \setlength{\itemindent}{-1.5em}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}}%
+  \sloppy\clubpenalty4000\widowpenalty4000\sfcode`\.=\@m}{\endlist}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+\newcommand{\KS}{\mathrm{KS}}
+\newcommand{\Rr}{\mathbb R}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\Rc}{\mathcal R}
+\newcommand{\Nash}{N}
+\title{The Price of Consistency in Two-Player Bargaining\\[6pt] \large Proportional Gains, Surviving Agreements and the Choice of Scale}
+\author{Tohid Atashbar\thanks{The views expressed in this paper are those of the author and do not necessarily
+represent the views of the IMF, its Executive Board, or IMF management.}}
+\date{Version 1.0, 16 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much must a two-player bargaining rule change its agreement when the feasible set shrinks but the agreement remains feasible? Independence of irrelevant alternatives requires no change; the Nash solution meets it, but it can give the two players very different fractions of their ideal gains. We cap the difference between these fractions (the gap) at $f$ and measure the largest change of the agreement, player by player, divided by a weighted mean of the original and the restricted ideal gain, with weight $\lambda$ on the restricted ideal. Let $V(f,\lambda)$ be the smallest possible worst change over all efficient, symmetric and scale-invariant rules whose gap never exceeds $f$. We prove $V(f,1)=(1-2f)/3$ for $0\le f\le1/2$, attained by the rule that maximizes the Nash product among agreements whose gap is at most $f$, and $V(f,\lambda)=0$ for $f\ge1/2$. For $f=0$ the only admissible rule is the Kalai--Smorodinsky solution, and we compute $V(0,\lambda)$ in closed form for every weight; on the original scale it equals $0.19160\ldots$. For intermediate caps we give lower and upper bounds. At $f=1/5$ a second rule, which also caps the larger fraction at $0.86$, has worst change $0.14/(1-0.3\lambda)$ for every $\lambda$ and is optimal on the restricted scale. At $f=1/5$, a rule that is optimal on the restricted scale and keeps every Nash agreement that meets the cap is not optimal on any other scale.
+\end{abstract}
+
+\noindent\textbf{Keywords:} bargaining; independence of irrelevant alternatives; Nash solution; Kalai--Smorodinsky solution; relative gains; quantitative axioms.
+
+\noindent\textbf{JEL codes:} C71, C78, D63.
+
+\section{Introduction}
+Two parties bargain over a convex set of feasible gains. Some agreements become unavailable, for example because one party's gain is capped, but the agreement that a rule chose before is still feasible. Independence of irrelevant alternatives (IIA) says that the rule should then choose the same agreement again. Nash (1950) showed that, together with Pareto optimality, symmetry and invariance under changes of utility units, IIA singles out the maximizer of the product of gains. The Nash agreement can, however, give one player all of her ideal gain and the other only half of his. Kalai and Smorodinsky (1975) gave both players the same fraction of their ideal gains and replaced IIA by individual monotonicity. This paper asks how much consistency, in the sense of IIA, must be given up in return for a guaranteed degree of proportionality.\footnote{Here \emph{consistency} means only independence under contraction of the feasible set; Nakamura (2025, Section~3) also calls IIA a consistency property. In the theory of bargaining with a variable number of agents the word is used for a different axiom.}
+
+We measure proportionality by the \emph{gap}: the absolute difference between the fractions of their ideal gains that the two players receive. A rule respects the cap $f$ if its gap never exceeds $f$. We measure inconsistency by the largest change of the agreement after a contraction that keeps it feasible, player by player, divided by an ideal gain. Two scales are natural: the ideal gain before the contraction and the ideal gain after it. We use the weighted mean with weight $\lambda$ on the restricted ideal and call the worst case $D_\lambda$. The value $V(f,\lambda)$ is the smallest worst change that an efficient, symmetric and scale-invariant rule with cap $f$ can achieve.
+
+\paragraph{Results.} (i) On the restricted scale, $V(f,1)=(1-2f)/3$ for $0\le f\le1/2$ (Theorem~\ref{th:restricted}). The bound is attained by $R_f$, the rule that maximizes the Nash product among agreements with gap at most $f$; equivalently, $R_f$ starts at the Nash agreement and moves along the efficient boundary toward the Kalai--Smorodinsky agreement until the gap is at most $f$. For $f\ge1/2$ the Nash solution respects the cap and $V(f,\lambda)=0$. (ii) With equal fractions ($f=0$) the only admissible rule is the Kalai--Smorodinsky solution, and $V(0,\lambda)=\max\{C,\max_t H(t,0,\lambda)\}$ with explicit functions; $C=0.19160\ldots$ is the value on the original scale (Theorem~\ref{th:equal}). (iii) For $0<f<1/2$ and $\lambda<1$ we give lower bounds valid for every rule and upper bounds from explicit rules (Proposition~\ref{prop:bounds}). The rule $R_f$, optimal on the restricted scale, has the same worst change $(1-2f)/3$ on every scale when $f\ge(3-\sqrt7)/2$, which on the original scale exceeds the value $C$ of the Kalai--Smorodinsky solution for $f<0.2126$ (Proposition~\ref{prop:Rf}). (iv) At $f=1/5$ a second rule $M$, which in addition caps the larger fraction at $0.86$, has worst change $0.14/(1-0.3\lambda)$ for every $\lambda$; at $\lambda=1$ this equals $1/5=V(1/5,1)$ (Theorem~\ref{th:M}). (v) At the cap $1/5$, a rule that is optimal on the restricted scale and keeps every Nash agreement that meets the cap has worst change at least $1/5$ on every scale, so it is optimal on no scale $\lambda<1$ (Theorem~\ref{th:incompatible}); among rules optimal on the restricted scale, the best worst change on the original scale lies in $[4/35,7/50]$ (Proposition~\ref{prop:interval}).
+
+The proofs are elementary plane geometry. Two chord inequalities (Lemma~\ref{lem:chords}) compare the change of an agreement with the shape of the outer and the inner feasible sets, and the proofs of Theorems~\ref{th:restricted} and~\ref{th:M} are case analyses built on them. The main statements are also checked in exact rational arithmetic on all 1,107 polygons with integer vertices in $\{0,\ldots,6\}^2$ and on random rational polygons (Section~\ref{sec:programs}). The exact value of $V(f,\lambda)$ for $0<f<1/2$ and $\lambda<1$ remains open (Section~\ref{sec:limits}).
+
+\section{Relation to earlier work}\label{sec:lit}
+Nash (1950) characterized the maximizer of the product of gains by Pareto optimality, symmetry, invariance under positive affine changes of utility and IIA. Kalai and Smorodinsky (1975) replaced IIA by individual monotonicity and obtained the solution that selects the maximal feasible point on the segment from the disagreement point to the ideal point. In two-player problems this point is strongly Pareto efficient (Lemma~\ref{lem:nashks}) and gives both players equal fractions of their ideal gains. The gap measures the departure from equal relative gains, and $D_\lambda$ measures departures from IIA. Nothing below alters Nash's characterization; we measure how far rules that respect a cap on the gap must depart from its independence axiom.
+
+\textbf{Restricted forms of independence:} Several authors keep IIA on a restricted set of pairs of problems. As described by Rachmilevitch (2014, Section~7), Roth (1977) applies IIA only to pairs with the same ideal point, and Thomson (1981) to pairs with the same value of a reference function. The Kalai--Smorodinsky solution satisfies the first restriction (Remark~\ref{rem:ksiia}); its changes under contraction therefore come only from changes of the ideal point, which is why the scale weight $\lambda$ matters below. Dubra (2001) characterizes a one-parameter family of asymmetric Kalai--Smorodinsky solutions with a restricted independence axiom, Nalebuff (2021) restricts IIA to sets inside the ideal box in a study of perspective invariance, Peters (2026) proposes another condition of independence under contraction, and Nakamura (2025, Theorem~1) characterizes a class of solutions that satisfy IIA for pairs with equal ideal points and contains both the Nash and the Kalai--Smorodinsky solutions. These axioms are exact; the present paper bounds the size of the change instead.
+
+\textbf{The Kalai--Smorodinsky solution as a yardstick for independence:} The closest earlier work is Rachmilevitch (2014). He calls a solution at least as independent as the Kalai--Smorodinsky solution if, after every contraction that keeps the common chosen point, its new point lies between the old point and the new Kalai--Smorodinsky point (Section~3). A metric version requires that the largest change of the solution over the two players never exceed the largest change of the Kalai--Smorodinsky point (Section~6). Under further axioms either requirement implies Kalai--Smorodinsky--Nash robustness (KSNR): each player receives at least the smaller of her Nash and Kalai--Smorodinsky payoffs (Theorems~1 and~5). Within the class of solutions with this property, IIA singles out the Nash solution and individual monotonicity the Kalai--Smorodinsky solution (Theorems~2 and~3). The rules $R_f$ and $M$ of this paper choose points on the efficient arc between the Nash and Kalai--Smorodinsky points (Lemmas~\ref{lem:Rf} and~\ref{lem:M}), so they satisfy KSNR. The quantity $D_\lambda$ is Rachmilevitch's change measure divided by the ideal gains and maximized over all contractions. At $f=0$ the only admissible rule is the Kalai--Smorodinsky solution, and $V(0,\lambda)$ is the worst value of this normalized change for that solution.
+
+\textbf{Midpoint domination:} The bound in Lemma~\ref{lem:nashks}(b), that the Nash agreement gives each player at least half of her ideal gain, is the midpoint domination property of the Nash solution. Rachmilevitch (2014, Section~4) attributes it to Sobel (1981); we did not consult Sobel's paper and include a short proof.
+
+\textbf{Solutions between Nash and Kalai--Smorodinsky:} Rachmilevitch (2014, Section~5, Theorem~4) studies the normalized constant-elasticity family of Sobel (2001), which contains the Nash and Kalai--Smorodinsky solutions as limits. Saglam (2017) iterates Rachmilevitch's robustness point to obtain a compromise between the two solutions, and the class of Nakamura (2025) also contains both. The rule $R_f$ is defined differently: it maximizes the Nash product among agreements whose gap is at most $f$.
+
+\textbf{Distances between solutions:} Steinerberger (2026) measures the distance between two solutions as the largest Euclidean distance between their points over problems normalized to the ideal point $(1,1)$; for example, the distance between the Nash and Kalai--Smorodinsky solutions is about $0.372$ (Theorem~1). That metric compares two rules on the same problem, whereas $D_\lambda$ compares one rule on two nested problems.
+
+\textbf{Worst-case trade-offs:} Bertsimas, Farias and Trichakis (2011) define the price of fairness as the worst-case relative loss of total utility under proportional or max-min fairness and bound it (Theorem~1); a companion paper (Bertsimas, Farias and Trichakis, 2012) studies a family of objectives between these criteria. The function $V(f,\lambda)$ is a worst-case trade-off of the same kind, between a cap on the gap and independence of irrelevant alternatives.
+
+\section{Model}\label{sec:model}
+\textbf{Problems:} Gains are measured from the disagreement point, which is therefore the origin; translating both utilities and the disagreement point leaves gains unchanged. A \emph{problem} is a set $S\subset\Rr_+^2$ that is compact, convex and downward closed in $\Rr_+^2$ (if $z\in S$ and $0\le w\le z$ then $w\in S$), and whose \emph{ideal gains} $B_i(S)=\max_{z\in S}z_i$ are positive for $i=1,2$. Write $\Sc$ for the set of problems and $B(S)=(B_1(S),B_2(S))$. For problems $T,S$ we write $T\subseteq S$ for set inclusion; $T$ is then itself a problem with the same disagreement point, and $B_i(T)\le B_i(S)$.
+
+\textbf{Shares and gap:} For $z\in S$ the \emph{shares} are $\sigma_i(z,S)=z_i/B_i(S)$, the fractions of the ideal gains, and the \emph{signed gap} is $\delta(z,S)=\sigma_1(z,S)-\sigma_2(z,S)$. The gap of $z$ is $|\delta(z,S)|$.
+
+\textbf{Efficiency:} A point $z\in S$ is \emph{efficient} in $S$ (strongly Pareto efficient) if no $w\in S$ satisfies $w\ge z$ and $w\neq z$. If $z$ is efficient in $S$, $T\subseteq S$ and $z\in T$, then $z$ is efficient in $T$.
+
+\textbf{Rules:} A \emph{rule} is a map $R$ on $\Sc$ with $R(S)\in S$ efficient for every $S$, that is \emph{symmetric}, $R(\pi S)=\pi R(S)$ for the exchange $\pi(z_1,z_2)=(z_2,z_1)$, and \emph{scale invariant}, $R(\Lambda S)=\Lambda R(S)$ for every positive diagonal matrix $\Lambda$. Write $\Rc$ for the set of rules. For a symmetric problem ($\pi S=S$) a rule chooses a point on the diagonal.
+
+\textbf{Two benchmarks:} The \emph{Nash point} $\Nash(S)$ maximizes $z_1z_2$ over $S$, and the \emph{Kalai--Smorodinsky point} is $\KS(S)=k(S)B(S)$ with $k(S)=\max\{t:tB(S)\in S\}$. Lemma~\ref{lem:nashks} shows that both are well defined and efficient, so the Nash and Kalai--Smorodinsky solutions belong to $\Rc$.
+
+\begin{definition}\label{def:measures}
+For $R\in\Rc$ and $0\le\lambda\le1$ let
+\[
+ F(R)=\sup_{S\in\Sc}\,|\delta(R(S),S)|,
+\]
+\[
+ D_\lambda(R)=\sup\Big\{\max_{i=1,2}\frac{|R_i(S)-R_i(T)|}{(1-\lambda)B_i(S)+\lambda B_i(T)}\ :\ T\subseteq S\ \text{are problems and}\ R(S)\in T\Big\}.
+\]
+For $f\ge0$ let $V(f,\lambda)=\inf\{D_\lambda(R):R\in\Rc,\ F(R)\le f\}$.
+\end{definition}
+
+A pair $(S,T)$ with $T\subseteq S$ and $R(S)\in T$ is called \emph{eligible} for $R$; changes are measured only for such pairs, in which the agreement of the larger problem survives. The pair $(S,S)$ is always eligible, so the supremum in $D_\lambda$ is over a nonempty set and $D_\lambda(R)\ge0$. A rule satisfies IIA exactly when $D_\lambda(R)=0$, for any $\lambda$. The weight $\lambda=0$ measures changes in units of the original ideal gains, $\lambda=1$ in units of the restricted ideal gains. Since shares lie in $[0,1]$, $F(R)\le1$ for every rule; the set over which $V(f,\lambda)$ is an infimum is nonempty for every $f\ge0$, since it contains the Kalai--Smorodinsky solution (gap zero). We write $\kappa(f)=(1-2f)/3$ and, for fixed $\lambda$, $w(z)=1-\lambda+\lambda z$. The fairness measure $F$ is a normative choice; other measures of proportionality would lead to other values.
+
+\begin{lemma}[Invariance]\label{lem:invariance}
+(a) $F$ and $D_\lambda$ do not change if every problem is replaced by its image under a fixed positive diagonal matrix or under $\pi$. (b) For every rule, $D_\lambda(R)\le D_1(R)$. (c) $V(f,\lambda)$ is nonincreasing in $f$.
+\end{lemma}
+\begin{proof}
+(a) Shares, the gap up to sign, and each ratio in $D_\lambda$ are unchanged when coordinate $i$ of all points and ideals is multiplied by the same positive number, and exchanging the players permutes the two terms of each maximum. (b) If $T\subseteq S$ then $B_i(T)\le B_i(S)$, so $(1-\lambda)B_i(S)+\lambda B_i(T)\ge B_i(T)$. (c) A larger $f$ allows more rules.
+\end{proof}
+
+By Lemma~\ref{lem:invariance}(a) and scale invariance of rules, when we study an eligible pair $(S,T)$ we may assume $B(S)=(1,1)$, and we may exchange the players.
+
+\section{Geometry of a problem}\label{sec:geometry}
+For $S\in\Sc$ let $\varphi_S(x)=\max\{y:(x,y)\in S\}$ for $0\le x\le B_1(S)$ and $x_0(S)=\max\{x:\varphi_S(x)=B_2(S)\}$. We say that $z$ lies \emph{to the right} of $w$ if $z_1>w_1$.
+
+\begin{lemma}[Efficient boundary]\label{lem:frontier}
+Let $S\in\Sc$ and $\varphi=\varphi_S$, $x_0=x_0(S)$.
+\begin{enumerate}
+\item[(a)] $(B_1(S),0)$ and $(0,B_2(S))$ belong to $S$. The function $\varphi$ is concave, continuous and nonincreasing, positive on $[0,B_1(S))$, constant on $[0,x_0]$ and strictly decreasing on $[x_0,B_1(S)]$.
+\item[(b)] The efficient points of $S$ are exactly the points $(x,\varphi(x))$ with $x_0\le x\le B_1(S)$.
+\item[(c)] Along the efficient points, ordered by the first coordinate, $\sigma_1$ increases strictly, $\sigma_2$ decreases strictly and $\delta$ increases strictly and continuously.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Some $z\in S$ has $z_1=B_1(S)$, and $(B_1(S),0)\le z$ lies in $S$ by downward closure; similarly for $(0,B_2(S))$. Concavity of $\varphi$ follows from convexity of $S$, and $\varphi$ is nonincreasing by downward closure. Since $S$ is closed, $\varphi$ is upper semicontinuous; concavity gives $\varphi(x)\ge(1-x/B_1)\varphi(0)+(x/B_1)\varphi(B_1)$, so $\varphi$ is also lower semicontinuous at the end points, and a concave function is continuous in the interior. The same inequality gives $\varphi(x)\ge(1-x/B_1)B_2>0$ for $x<B_1$, since $\varphi(0)=B_2$. The set $\{x:\varphi(x)=B_2\}$ is a closed interval $[0,x_0]$. Suppose $x_0\le a<b\le B_1$ and $\varphi(a)=\varphi(b)$. Since $b>x_0$, $\varphi(b)<B_2$, so $\varphi(a)<B_2$ and $a>x_0$. Concavity on $[x_0,b]$ gives $\varphi(a)\ge\frac{b-a}{b-x_0}\varphi(x_0)+\frac{a-x_0}{b-x_0}\varphi(b)>\varphi(b)$, because $\varphi(x_0)=B_2>\varphi(b)$; a contradiction. So $\varphi$ is strictly decreasing on $[x_0,B_1]$.
+
+(b) Let $x_0\le x\le B_1$ and $w\in S$ with $w\ge(x,\varphi(x))$. Then $\varphi(w_1)\ge w_2\ge\varphi(x)$ and $w_1\ge x$, so $w_1=x$ by strict decrease, and $w_2=\varphi(x)$. Conversely, a point $(x,y)$ with $y<\varphi(x)$ is dominated by $(x,\varphi(x))$, and $(x,\varphi(x))$ with $x<x_0$ by $(x_0,B_2)$.
+
+(c) Along the efficient points the first coordinate increases strictly and, by (a), the second decreases strictly and continuously.
+\end{proof}
+
+By Lemma~\ref{lem:frontier}(c), two different efficient points of a problem are ordered: one has the larger first and the smaller second coordinate.
+
+\begin{lemma}[Nash and Kalai--Smorodinsky points]\label{lem:nashks}
+Let $S\in\Sc$, $\varphi=\varphi_S$, and let $L(x)=\log x+\log\varphi(x)$ on the interval $I=\{x\in(0,B_1(S)]:\varphi(x)>0\}$.
+\begin{enumerate}
+\item[(a)] $L$ is strictly concave. The Nash point $\Nash(S)=(n_1,n_2)$ is unique and efficient, $n_1$ is the maximizer of $L$, and $L$ is nondecreasing on $I\cap(0,n_1]$ and nonincreasing on $I\cap[n_1,\infty)$.
+\item[(b)] $z_1/n_1+z_2/n_2\le2$ for every $z\in S$; hence $\sigma_i(\Nash(S),S)\ge1/2$ for $i=1,2$.
+\item[(c)] $\KS(S)$ is efficient and $k(S)\ge1/2$.
+\item[(d)] Let $\Gamma(S)$ be the set of efficient points whose first coordinate lies between those of $\KS(S)$ and $\Nash(S)$, end points included. Every $z\in\Gamma(S)$ has $\sigma_1(z,S),\sigma_2(z,S)\ge1/2$. Moving along $\Gamma(S)$ from $\Nash(S)$ to $\KS(S)$, the gap $|\delta|$ and the larger share $\max_i\sigma_i$ are nonincreasing, and $\delta$ keeps the sign of $\delta(\Nash(S),S)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The logarithm is strictly concave and increasing and $\varphi$ is concave and positive on $I$, so $\log\varphi$ is concave and $L$ is strictly concave. The product $z_1z_2$ is continuous on the compact set $S$ and positive at $(B_1/2,B_2/2)\in S$, so it has a maximizer, which has positive coordinates. A maximizer must satisfy $z_2=\varphi(z_1)$, so its first coordinate maximizes $L$; strict concavity makes this maximizer $n_1$ unique. It is efficient: if $w\ge\Nash(S)$, $w\ne \Nash(S)$, then $w_1w_2>n_1n_2$. A concave function is nondecreasing to the left of its maximizer and nonincreasing to its right.
+
+(b) For $z\in S$ and $0<\varepsilon\le1$ the point $\Nash(S)+\varepsilon(z-\Nash(S))$ lies in $S$, and its product is at most $n_1n_2$. The derivative of the product at $\varepsilon=0$, namely $(z_1-n_1)n_2+(z_2-n_2)n_1$, is therefore at most $0$, which is the inequality. Taking $z=(B_1,0)$ gives $B_1/n_1\le2$, and $z=(0,B_2)$ gives $B_2/n_2\le2$.
+
+(c) The points $(B_1,0)$ and $(0,B_2)$ lie in $S$, so their midpoint $\frac12B(S)$ does, and $k(S)\ge1/2$. If $k(S)=1$ then $\KS(S)=B(S)$, which no point of $S$ dominates. If $k(S)<1$, suppose $w\ge \KS(S)$, $w\ne\KS(S)$, $w\in S$; say $w_1>k B_1$, $w_2\ge kB_2$. Some point $v\in S$ has $v_2=B_2>kB_2$; for small $\varepsilon>0$ the point $(1-\varepsilon)w+\varepsilon v$ is strictly larger than $\KS(S)$ in both coordinates, and then $(k+\eta)B(S)\in S$ for small $\eta>0$ by downward closure, contradicting the definition of $k$. The case $w_2>kB_2$ is symmetric.
+
+(d) $\KS(S)$ has both shares equal to $k(S)\ge1/2$ and $\Nash(S)$ has both shares at least $1/2$ by (b). By Lemma~\ref{lem:frontier}(c), as one moves between them along the efficient points each share is monotone, so it stays between its values at the two end points, which are at least $1/2$. Suppose $\Nash(S)$ lies to the right of $\KS(S)$ (the other case follows by exchanging the players). Then $\delta(\Nash(S),S)>\delta(\KS(S),S)=0$, and $\delta$ increases from $0$ at $\KS(S)$ to $\delta(\Nash(S),S)$ on $\Gamma(S)$, so $\delta\ge0$ there, the larger share is $\sigma_1$, and both $|\delta|=\delta$ and $\sigma_1$ decrease as one moves toward $\KS(S)$.
+\end{proof}
+
+\begin{remark}[The Kalai--Smorodinsky solution under contractions with the same ideal]\label{rem:ksiia}
+If $T\subseteq S$, $B(T)=B(S)$ and $\KS(S)\in T$, then $\KS(T)=\KS(S)$: indeed $k(T)\le k(S)$ because $T\subseteq S$, and $k(T)\ge k(S)$ because $k(S)B(T)=\KS(S)\in T$. So for the Kalai--Smorodinsky solution every change measured by $D_\lambda$ comes from a change of the ideal point.
+\end{remark}
+
+\begin{lemma}[The product along chords]\label{lem:product}
+Let $S\in\Sc$ with Nash point $(n_1,n_2)$, and let $z$ be an efficient point of $S$ with positive coordinates.
+\begin{enumerate}
+\item[(a)] If $z_1\ge n_1$, then every $w\in S$ with $w_1>z_1$ satisfies $z_2-w_2\ge (z_2/z_1)(w_1-z_1)$.
+\item[(b)] If $z_1\le n_1$, then every $w\in S$ with $w_1<z_1$ satisfies $w_2-z_2\le (z_2/z_1)(z_1-w_1)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Suppose $z_2-w_2<(z_2/z_1)(w_1-z_1)$ and put $\Delta=w-z$. Then $\Delta_1>0$ and $\Delta_1z_2+\Delta_2z_1>0$, which is the derivative at $\varepsilon=0$ of the product of $z+\varepsilon\Delta\in S$. Hence some point $z'\in S$ with $z'_1>z_1$ has $z'_1z'_2>z_1z_2$. Since $\varphi(z'_1)\ge z'_2>0$, $L(z'_1)\ge\log(z'_1z'_2)>\log(z_1z_2)=L(z_1)$, contradicting Lemma~\ref{lem:nashks}(a), as $n_1\le z_1<z'_1$. (b) The same argument with $\Delta_1<0$: if $w_2-z_2>(z_2/z_1)(z_1-w_1)$ then $\Delta_1z_2+\Delta_2z_1>\Delta_1z_2-\Delta_1z_2=0$, and a point $z'$ with $0<z'_1<z_1\le n_1$ and larger product contradicts Lemma~\ref{lem:nashks}(a).
+\end{proof}
+
+\begin{definition}[The banded Nash rule]\label{def:Rf}
+For $f\ge0$ and $S\in\Sc$ let $R_f(S)$ be the maximizer of $z_1z_2$ over $\{z\in S:|\delta(z,S)|\le f\}$.
+\end{definition}
+
+\begin{lemma}[Properties of $R_f$]\label{lem:Rf}
+Let $f\ge0$ and $S\in\Sc$.
+\begin{enumerate}
+\item[(a)] $R_f(S)$ is well defined and efficient, and $R_f\in\Rc$ with $F(R_f)\le f$.
+\item[(b)] If $|\delta(\Nash(S),S)|\le f$ then $R_f(S)=\Nash(S)$. Otherwise $R_f(S)$ is the unique efficient point $z$ with $\delta(z,S)=f$ if $\Nash(S)$ lies to the right of $\KS(S)$, and with $\delta(z,S)=-f$ if it lies to the left.
+\item[(c)] $R_f(S)\in\Gamma(S)$; in particular both shares of $R_f(S)$ are at least $1/2$. If $R_f(S)$ lies strictly to the left of $\Nash(S)$ then $\delta(R_f(S),S)=f$, and if it lies strictly to the right then $\delta(R_f(S),S)=-f$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) The set $C_f=\{z\in S:|\delta(z,S)|\le f\}$ is compact and convex and contains $\KS(S)$, which has positive product. So the product has a maximizer on $C_f$ with positive coordinates, and it is unique because $\log z_1+\log z_2$ is strictly concave on the positive quadrant. The maximizer $p$ is efficient. First, no $w\in S$ is strictly larger than $p$ in both coordinates: otherwise $p+\varepsilon B(S)\le w$ for small $\varepsilon>0$, so $p+\varepsilon B(S)\in S$; it has the same signed gap as $p$ and a larger product. Second, suppose $w\in S$, $w\ge p$, $w\ne p$ and, say, $w_1=p_1$, $w_2>p_2$. If $p_1<B_1(S)$, take $v\in S$ with $v_1=B_1(S)$; then $(1-\varepsilon)w+\varepsilon v$ is strictly larger than $p$ in both coordinates for small $\varepsilon$, which the first step excludes. So $p_1=B_1(S)$ and $\sigma_1(p,S)=1$. Raising the second coordinate from $p_2$ to $w_2$ keeps $\sigma_2\le1=\sigma_1$, lowers the gap $1-\sigma_2$ and raises the product, a contradiction. The case $w_2=p_2$ is symmetric. The definition uses only shares and products, which transform with $\pi$ and with positive diagonal matrices as required, so $R_f$ is symmetric and scale invariant, and $|\delta(R_f(S),S)|\le f$ by construction.
+
+(b) By (a) and Lemma~\ref{lem:frontier}, $R_f(S)$ maximizes $L$ over the first coordinates of the efficient points in the band. By Lemma~\ref{lem:frontier}(c) these first coordinates form a closed interval $J$; at an end point of $J$ that is not an end point of the efficient boundary, $\delta=\pm f$. If $\Nash(S)$ is in the band, $R_f(S)=\Nash(S)$. Suppose $\delta(\Nash(S),S)>f$; then $n_1$ lies to the right of $J$, and the strictly concave $L$ is increasing on $J$, so the maximizer is the right end point of $J$; this end point is not the end of the efficient boundary, since the efficient boundary continues to $\Nash(S)$, so its signed gap is $f$. The case $\delta(\Nash(S),S)<-f$ is symmetric. In this case $\Nash(S)$ lies to the right of $\KS(S)$ exactly when $\delta(\Nash(S),S)>0$.
+
+(c) In the second case of (b) the chosen point lies between $\KS(S)$ (signed gap $0$) and $\Nash(S)$, by Lemma~\ref{lem:frontier}(c). Lemma~\ref{lem:nashks}(d) gives the shares. If $R_f(S)\ne\Nash(S)$ lies to the left of $\Nash(S)$, then $\Nash(S)$ lies to the right of $\KS(S)$ and (b) gives $\delta=f$; similarly on the other side.
+\end{proof}
+
+For $f\ge1$ the band is all of $S$ and $R_f$ is the Nash solution; by Lemma~\ref{lem:nashks}(b) this already holds for $f\ge1/2$.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=6.2,>=stealth]
+\fill[gray!18] (0,0) -- (0,0.7) -- (0.6875,0.7) -- (0.8,0.6) -- (0.9,0.3) -- (0.95,0.15) -- (0.95,0) -- cycle;
+\draw[thick] (0,1) -- (0.45,0.92) -- (0.8,0.6) -- (1,0);
+\draw[thin] (0,0.7) -- (0.6875,0.7) (0.95,0.15) -- (0.95,0);
+\draw[->] (0,0) -- (1.08,0) node[below] {$z_1$};
+\draw[->] (0,0) -- (0,1.08) node[left] {$z_2$};
+\draw[dashed] (0,1) -- (0.9,0.3);
+\draw[dashed] (0.72,0.6724) -- (0.95,0);
+\fill (0.72,0.6724) circle (0.009) node[above right] {$p$};
+\fill (0.9,0.3) circle (0.009) node[right] {$\;q$};
+\fill (0,1) circle (0.007) node[left] {$1$};
+\fill (1,0) circle (0.007) node[below] {$1$};
+\fill (0.95,0) circle (0.007) node[below left] {$A$};
+\fill (0,0.7) circle (0.007) node[left] {$B$};
+\node at (0.3,0.35) {$T$};
+\node at (0.33,1.0) {$S$};
+\end{tikzpicture}
+\caption{Lemma~\ref{lem:chords}. The outer problem $S$ (thick boundary) has ideal gains $(1,1)$; the inner problem $T$ (shaded) has ideal gains $(A,B)$. The point $p$ is efficient in $S$ and lies in $T$; $q$ is efficient in $T$. Since $p$ is efficient in $S$, it lies on or above the dashed segment from $(0,1)$ to $q$; since $q$ is efficient in $T$, it lies on or above the dashed segment from $p$ to $(A,0)$.}
+\label{fig:chords}
+\end{figure}
+
+\begin{lemma}[Chord inequalities]\label{lem:chords}
+Let $T\subseteq S$ be problems with $B(S)=(1,1)$ and $B(T)=(A,B)$. Let $p=(a,b)$ be efficient in $S$ and $p\in T$, let $q$ be efficient in $T$, and suppose $q_1>a$. Write $p=(Ax,By)$, $q=(Au,Bv)$, $g=u-x$ and $h=y-v$. Then $0<g$, $0<h$, $a\le x<u\le1$, $0\le v<y\le 1$, $b\le y$, and:
+\begin{align}
+ (1-b)\,g&\le B\,x\,h, \label{eq:outer}\\
+ (1-x)\,h&\le y\,g. \label{eq:inner}
+\end{align}
+Moreover, (iii) if $p$ lies at or to the right of $\Nash(S)$, then $x\,h\ge y\,g$; and (iv) if $q_2>0$ and $q$ lies at or to the left of $\Nash(T)$, then $u\,h\le v\,g$.
+\end{lemma}
+\begin{proof}
+Since $p$ is efficient in $T$ and $q\ne p$ is efficient in $T$, Lemma~\ref{lem:frontier}(c) gives $q_2<b$, so $g,h>0$. The bounds $x,y\le1$ hold because $p\in T$; $x\ge a$ and $y\ge b$ because $A,B\le1$; $u\le1$ because $q\in T$.
+
+(\ref{eq:outer}) The point $(0,1)$ lies in $S$ (Lemma~\ref{lem:frontier}(a)), and so does $q$. If $a=0$, then $b=1$ and (\ref{eq:outer}) is trivial. At first coordinate $a\in(0,Au)$ the segment between them has height $1-(1-Bv)a/(Au)$. Since $p$ is efficient in $S$, it is not below this point of $S$: $b\ge1-(1-Bv)a/(Au)$. Multiply by $Au$ and use $Bv=b-Bh$ and $a=Ax$: $(1-b)Au\le(1-b+Bh)Ax$, that is, $(1-b)A(u-x)\le BhAx$; divide by $A$.
+
+(\ref{eq:inner}) The point $(A,0)$ lies in $T$, and so does $p$. At first coordinate $Au\in(a,A]$ the segment between them has height $By(A-Au)/(A-Ax)=By(1-u)/(1-x)$ (note $x<u\le1$). Since $q$ is efficient in $T$, $Bv\ge By(1-u)/(1-x)$, that is, $(y-h)(1-x)\ge y(1-x-g)$, which is (\ref{eq:inner}).
+
+(iii) Apply Lemma~\ref{lem:product}(a) in $S$ to $z=p$ and $w=q$: $b-Bv\ge(b/a)(Au-a)$, that is, $Bh\ge(By/(Ax))Ag$. (iv) Apply Lemma~\ref{lem:product}(b) in $T$ to $z=q$, which is efficient in $T$ with positive coordinates, and $w=p$: $b-Bv\le(Bv/(Au))(Au-a)$, that is, $Bh\le(Bv/(Au))Ag$.
+\end{proof}
+
+\begin{lemma}[A consequence used twice]\label{lem:combine}
+In the setting of Lemma~\ref{lem:chords}, if $q_2>0$ and $q$ lies at or to the left of $\Nash(T)$, then
+\[
+ g\le u(2b-1)\le 2b-1\qquad\text{and}\qquad h\le \frac{g}{x+2g}.
+\]
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:chords}(iv) and $v=y-h$, $uh\le(y-h)g$, so $h(u+g)\le yg$. With (\ref{eq:outer}), $(1-b)g/(Bx)\le h\le yg/(u+g)$, so $(1-b)(u+g)\le Bxy=bx=b(u-g)$, which rearranges to $g\le u(2b-1)$. As $g>0$, this forces $2b-1>0$, and $u\le1$ gives $g\le2b-1$. Finally $h\le yg/(u+g)\le g/(x+2g)$ because $y\le1$ and $u=x+g$.
+\end{proof}
+
+\section{The restricted scale}\label{sec:restricted}
+\begin{theorem}\label{th:restricted}
+For $0\le f\le1/2$, $V(f,1)=\kappa(f)=(1-2f)/3$, and $D_1(R_f)=\kappa(f)$. For $f\ge1/2$ and every $0\le\lambda\le1$, $V(f,\lambda)=0$, attained by the Nash solution.
+\end{theorem}
+\begin{proof}
+\emph{Step 1: the case $f\ge1/2$.} By Lemma~\ref{lem:nashks}(b) the Nash point has both shares in $[1/2,1]$, so its gap is at most $1/2$ and $F(\Nash)\le1/2\le f$. If $T\subseteq S$ and $\Nash(S)\in T$, then $\Nash(S)$ maximizes the product on $T$, so $\Nash(T)=\Nash(S)$ and $D_\lambda(\Nash)=0$.
+
+\emph{Step 2: lower bound for $f\le1/2$.} Let $S=\{z\in\Rr_+^2:z_1+z_2\le1\}$ and $T=S\cap\{z_2\le1/2\}$, so $B(S)=(1,1)$ and $B(T)=(1,1/2)$. Let $R\in\Rc$ with $F(R)\le f$. The problem $S$ is symmetric, so $R(S)=(1/2,1/2)\in T$. The efficient points of $T$ are $(t,1-t)$ with $1/2\le t\le1$, with shares $t$ and $2-2t$ in $T$; the cap requires $|3t-2|\le f$, so $t\ge(2-f)/3$. The change of the second player divided by $B_2(T)$ is $(t-1/2)/(1/2)=2t-1\ge\kappa(f)$. Hence $D_1(R)\ge\kappa(f)$ and $V(f,1)\ge\kappa(f)$.
+
+\emph{Step 3: setting for the upper bound.} Let $0\le f<1/2$, let $(S,T)$ be eligible for $R_f$, $p=R_f(S)$, $q=R_f(T)$, $p\ne q$. By Lemma~\ref{lem:invariance}(a) we may assume $B(S)=(1,1)$ and, exchanging the players if necessary, $q_1>p_1$. We use the notation of Lemma~\ref{lem:chords}. The changes divided by the restricted ideals are $Ag/A=g$ and $Bh/B=h$, so we must show $g,h\le\kappa(f)$. By Lemma~\ref{lem:Rf}(c) the shares $a,b$ of $p$ in $S$ and $u,v$ of $q$ in $T$ are at least $1/2$; hence $x\ge a\ge1/2$ and $y\ge b\ge1/2$.
+
+\emph{Step 4 (Case A): $q$ lies strictly to the right of $\Nash(T)$.} Then $q\ne\Nash(T)$ and $q\in\Gamma(T)$, so $\KS(T)$ lies at or to the right of $q$; by Lemma~\ref{lem:Rf}(c) applied to $T$, $\delta(q,T)=-f$, so $v=u+f$ and $h=y-u-f\le1-x-g-f$. By (\ref{eq:inner}) and $y\le1$, $g\ge h(1-x)$. Hence $h\le1-x-f-h(1-x)$, that is,
+\[
+ h\le\frac{1-x-f}{2-x}\le\frac{1/2-f}{3/2}=\kappa(f),
+\]
+because the middle expression has derivative $-(1+f)/(2-x)^2<0$ in $x$ and $x\ge1/2$. For $g$ we show $h\ge g(1-x)/x$. If $b\le x$, then $(1-b)/B\ge1-b\ge1-x$ and (\ref{eq:outer}) gives $h\ge(1-b)g/(Bx)\ge(1-x)g/x$. If $b>x$, then $b>x\ge a$, so $\delta(p,S)<0$; by Lemma~\ref{lem:Rf}(c), $p$ cannot lie strictly to the left of $\Nash(S)$, so it lies at or to the right of it, and Lemma~\ref{lem:chords}(iii) gives $h\ge(y/x)g\ge(1-x)g/x$, as $y\ge1/2\ge1-x$. In both cases $g(1-x)/x\le h\le1-x-g-f$, so $g/x\le1-x-f$ and
+\[
+ g\le x(1-x-f)\le\tfrac12\big(\tfrac12-f\big)=\tfrac{1-2f}{4}\le\kappa(f),
+\]
+because $x(1-x-f)$ has derivative $1-2x-f\le0$ for $x\ge1/2$.
+
+\emph{Step 5 (Case B): $q$ lies at or to the left of $\Nash(T)$.} Here $q_2>0$, since $v\ge1/2$. Lemma~\ref{lem:chords}(iv) gives $h/g\le v/u<y/x$, since $v<y$ and $u>x$. If $p$ were at or to the right of $\Nash(S)$, Lemma~\ref{lem:chords}(iii) would give $h/g\ge y/x$. So $p$ lies strictly to the left of $\Nash(S)$, and Lemma~\ref{lem:Rf}(c) gives $\delta(p,S)=f$: $a=b+f$. Lemma~\ref{lem:combine} gives $g\le2b-1$. Also $g=u-x\le1-a=1-b-f$. Adding the first inequality to twice the second, $3g\le1-2f$, so $g\le\kappa(f)$. By Lemma~\ref{lem:combine}, $h\le g/(x+2g)$, which increases in $g$ and decreases in $x$; with $x\ge a=b+f\ge1/2+f$,
+\[
+ h\le\frac{\kappa(f)}{1/2+f+2\kappa(f)}=\frac{\kappa(f)}{1+\kappa(f)/2}\le\kappa(f),
+\]
+since $1/2+f+2\kappa(f)=(7-2f)/6=1+\kappa(f)/2$.
+
+\emph{Step 6: conclusion.} Cases A and B cover all eligible pairs with $p\ne q$, so $D_1(R_f)\le\kappa(f)$; with Step~2 and $F(R_f)\le f$, $D_1(R_f)=V(f,1)=\kappa(f)$. For $f=1/2$, $\kappa(1/2)=0$ is attained by the Nash solution (Step~1).
+\end{proof}
+
+\begin{remark}[Polygons with five vertices suffice for $R_f$]\label{rem:reduction}
+Let $(S,T)$ be eligible for $R_f$ with $p=R_f(S)$ and $q=R_f(T)$. Replace $S$ by the convex hull $S'$ of the origin, $(B_1(S),0)$, $(0,B_2(S))$, $p$ and $q$, and $T$ by the hull $T'$ of the origin, $(B_1(T),0)$, $(0,B_2(T))$, $p$ and $q$. Each hull contains the box $[0,z]$ of each generator $z$, so it is downward closed; the ideals are unchanged; $T'\subseteq S'$ because $(B_1(T),0)$ lies on the segment from the origin to $(B_1(S),0)$, and similarly for the second axis; and $T'\subseteq T$, $S'\subseteq S$. The bands are unchanged, so $p$ still maximizes the product on the band of $S'$ and $q$ on the band of $T'$. Hence every comparison for $R_f$ is reproduced by polygons with at most five vertices. The argument uses the definition of $R_f$ and does not apply to arbitrary rules.
+\end{remark}
+
+\section{Equal shares}\label{sec:equal}
+For $f=0$ an admissible rule must choose an efficient point with equal shares; by Lemma~\ref{lem:frontier}(c) there is only one, and it is $\KS(S)$ (Lemma~\ref{lem:nashks}(c)). So $V(0,\lambda)=D_\lambda(\KS)$. Define, for $1/2\le t\le1$, $0\le f\le1/2$ and $0\le\lambda\le1$,
+\[
+ G(t)=\frac{t^2(1-t)}{1-t+t^2},\qquad
+ H(t,f,\lambda)=\frac{t(1-t-f)}{(2-t)\,w(t)},\qquad
+ C=\max_{1/2\le t\le1}G(t),
+\]
+with $w(t)=1-\lambda+\lambda t$ as before.
+
+\begin{theorem}\label{th:equal}
+For every $0\le\lambda\le1$, $V(0,\lambda)=D_\lambda(\KS)=\max\{C,\ \max_{1/2\le t\le1}H(t,0,\lambda)\}$.
+\end{theorem}
+\begin{proof}
+\emph{Step 1: setting.} Let $(S,T)$ be eligible for $\KS$ with $\KS(T)\ne\KS(S)$, $B(S)=(1,1)$, $p=\KS(S)=(t,t)$ with $t=k(S)\in[1/2,1]$, $B(T)=(A,B)$ and $q=\KS(T)=(Au,Bu)$. If $t=1$ then $S=[0,1]^2$ and $T\ni(1,1)$ forces $T=S$; so $t<1$. Exchanging the players if necessary, $Au>t>Bu$. Since $p\in T$, $A,B\ge t$. Put $x=t/A$, so $t\le x\le1$, and apply Lemma~\ref{lem:chords} with $a=b=t$, $y=t/B$ and $v=u$.
+
+\emph{Step 2: the gain.} The first player's change divided by $(1-\lambda)\cdot1+\lambda A=w(A)$ is $A(u-x)/w(A)\le u-x$, because $w(A)\ge A$. Inequality (\ref{eq:outer}) reads $(1-t)(u-x)\le x(t-Bu)$, that is, $Bu\le1-(1-t)u/x$. Since $B\ge t$, also $Bu\ge tu$. Hence $u\,(t+(1-t)/x)\le1$, $u\le x/(1-t+tx)$, and
+\[
+ u-x\le\frac{x\,t\,(1-x)}{1-t+tx}\le\frac{x^2(1-x)}{1-x+x^2}=G(x)\le C,
+\]
+where the middle step uses that $t\mapsto t/(1-t(1-x))$ is increasing and $t\le x$, and the last uses $1/2\le x\le1$.
+
+\emph{Step 3: the loss.} The second player's change is $t-Bu$, divided by $w(B)\ge w(t)$. Inequality (\ref{eq:inner}) reads $(1-x)(t-Bu)\le t(u-x)$, that is, $Bu\ge t(1-u)/(1-x)\ge t(1-u)/(1-t)$, since $x\ge t$. Also $Bu\ge tu$. The first lower bound decreases in $u$, the second increases, and they are equal at $u=1/(2-t)$, where both equal $t/(2-t)$; so $Bu\ge t/(2-t)$ for every $u$. Hence the loss divided by $w(B)$ is at most $(t-t/(2-t))/w(t)=H(t,0,\lambda)$.
+
+\emph{Step 4: the gain is attained.} Fix $t\in[1/2,1)$ and $c=t/(1-t+t^2)$. Then $c\ge t$ (equivalent to $t\le1$), $c\le1$ (equivalent to $(1-t)^2\ge0$) and $c(1+t)\ge1$ (equivalent to $t\ge1/2$), so $(c,tc)$ lies in $[0,1]^2$ on or above the line $z_1+z_2=1$. Let $S$ be the hull of the origin, $(0,1)$, $(c,tc)$ and $(1,0)$, and $T=S\cap\{z_2\le t\}$. The diagonal meets the edge from $(0,1)$ to $(c,tc)$ at $(t,t)$: the point $(sc,1-s(1-tc))$ is on the diagonal for $s=1/(1+c(1-t))=1-t+t^2$, where $sc=t$. So $\KS(S)=(t,t)\in T$ and $B(T)=(1,t)$. The point $(c,tc)$ is efficient in $S$, lies in $T$ and on the ray through $B(T)$, so $\KS(T)=(c,tc)$. The first player's change is $c-t=G(t)$, divided by $w(1)=1$, for every $\lambda$.
+
+\emph{Step 5: the loss is attained.} Fix $t\in[1/2,1)$, let $S$ be the hull of the origin, $(0,1)$, $(t,t)$, $(1,0)$, and $T=S\cap\{z_2\le t\}$, so $\KS(S)=(t,t)$ and $B(T)=(1,t)$. The ray through $(1,t)$ meets the edge from $(t,t)$ to $(1,0)$ at $\KS(T)=(1/(2-t),t/(2-t))$. The second player's change is $t(1-t)/(2-t)$, divided by $(1-\lambda)+\lambda t=w(t)$: this is $H(t,0,\lambda)$.
+
+Steps~2--5 show that $D_\lambda(\KS)$ is the larger of $\sup_tG(t)=C$ and $\sup_tH(t,0,\lambda)$, both over $1/2\le t\le1$ (at $t=1$ both functions vanish).
+\end{proof}
+
+\textbf{Computing the constants:} The derivative of $G$ is $-t(t^3-2t^2+4t-2)/(1-t+t^2)^2$. The cubic is strictly increasing (its derivative $3t^2-4t+4$ has no real root) and changes sign on $[1/2,1]$, so $G$ has a unique maximizer there. The derivative of $H(t,0,\lambda)$ has the sign of $(1-2\lambda)t^2+(4\lambda-4)t+2-2\lambda$, which decreases on $[1/2,1]$ and is negative at $t=1$; so the maximizer is $t=1/2$ if this expression is not positive at $1/2$ (equivalently $\lambda\ge1/2$), and otherwise its root. Table~\ref{tab:equal} gives the values computed by \texttt{constants.py}: the maximizer of $G$ is $t^*=0.638896919471$ and $C=G(t^*)=0.191602585627$. The two terms are equal at $\lambda^*=0.242526849$; for $\lambda\le\lambda^*$ the value is $C$, and above it $\max_tH$. At $\lambda=0$, $\max_tH=0.17157288$ (at $t=2-\sqrt2$), and at $\lambda=1$ the value is $H(1/2,0,1)=1/3$.
+
+\begin{table}[t]
+\centering
+\caption{$V(0,\lambda)=D_\lambda(\KS)$ (Theorem~\ref{th:equal}) and the worst change $D_\lambda(M)$ of the rule of Section~\ref{sec:M}, which has cap $1/5$ (Theorem~\ref{th:M}). Values computed by \texttt{constants.py}.}
+\label{tab:equal}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccccc}\toprule
+$\lambda$ & 0 & 0.1 & 0.2 & 0.25 & 0.5 & 0.75 & 0.9 & 1\\\midrule
+$\max_tH(t,0,\lambda)$ & 0.17157 & 0.17911 & 0.18762 & 0.19233 & 0.22222 & 0.26667 & 0.30303 & 0.33333\\
+$V(0,\lambda)$ & 0.19160 & 0.19160 & 0.19160 & 0.19233 & 0.22222 & 0.26667 & 0.30303 & 0.33333\\
+$D_\lambda(M)$ & 0.14000 & 0.14433 & 0.14894 & 0.15135 & 0.16471 & 0.18065 & 0.19178 & 0.20000\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Intermediate caps}\label{sec:intermediate}
+For $0\le f\le m\le1$ and $m>0$ let $\alpha=(1+f)/(1+m)$, $\beta=1-m\alpha$ and
+\[
+ J(m,f)=\frac{1-f\beta}{m+\beta}-\alpha.
+\]
+
+\begin{proposition}\label{prop:bounds}
+Let $0\le f\le1/2$ and $0\le\lambda\le1$. Every $R\in\Rc$ with $F(R)\le f$ satisfies
+\[
+ D_\lambda(R)\ge\max\Big\{\max_{1/2\le t\le1}H(t,f,\lambda),\ \sup_{f\le m\le1,\ m>0}J(m,f)\Big\}.
+\]
+Moreover $V(f,\lambda)\le\min\{\kappa(f),V(0,\lambda)\}$, and if $f\ge1/5$ also $V(f,\lambda)\le0.14/(1-0.3\lambda)$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1: the bound $H$.} Fix $t\in[1/2,1)$ and let $S$ be the hull of the origin, $(0,1)$, $(t,t)$, $(1,0)$, and $T=S\cap\{z_2\le t\}$. By symmetry and efficiency, $R(S)=(t,t)\in T$, and $B(T)=(1,t)$. The efficient points of $T$ are the points $(u,t(1-u)/(1-t))$ of the edge from $(t,t)$ to $(1,0)$, with shares $u$ and $(1-u)/(1-t)$. The cap gives $(1-u)/(1-t)-u\le f$, that is, $u\ge[1-f(1-t)]/(2-t)$. The second player's change is $t-t(1-u)/(1-t)=t(u-t)/(1-t)$, and
+\[
+ u-t\ge\frac{1-f(1-t)-2t+t^2}{2-t}=\frac{(1-t)(1-t-f)}{2-t}.
+\]
+Dividing the change by $(1-\lambda)+\lambda t=w(t)$ gives at least $H(t,f,\lambda)$. At $t=1$, $H=-f/w(1)\le0$.
+
+\emph{Step 2: the bound $J$.} Fix $m\in(0,1]$ with $m\ge f$ and let $S=[0,1]^2\cap\{z_2\le1-mz_1\}$, so $B(S)=(1,1)$. The efficient points of $S$ are $(r,1-mr)$, $0\le r\le1$, and the cap gives $|r(1+m)-1|\le f$, so $r\le\alpha$ (and $\alpha\le1$ because $f\le m$). Let $R(S)=(r,s)$ with $s=1-mr\ge\beta$, and $T=S\cap\{z_2\le s\}$. Then $(r,s)\in T$ and, as $s\ge1-m$, the point $(1,1-m)$ lies in $T$, so $B(T)=(1,s)$. The efficient points of $T$ are $(c,1-mc)$ with $r\le c\le1$, with shares $c$ and $(1-mc)/s$. The cap gives $(1-mc)/s\le c+f$, so $c\ge(1-fs)/(m+s)$. The first player's change, divided by $(1-\lambda)\cdot1+\lambda\cdot1=1$, is $c-r\ge\psi(r)$, where $\psi(r)=(1-fs)/(m+s)-r$ with $s=1-mr$. Its derivative is
+\[
+ \psi'(r)=\frac{m(1+fm)}{(m+s)^2}-1.
+\]
+If $m\le1/2$, then $m+s\ge m+1-m=1$ and $m(1+fm)\le\frac12(1+\frac14)<1$, so $\psi'\le0$. If $m>1/2$, then
+\[
+ m+s\ge m+\beta=1+\frac{m(m-f)}{1+m}\ge1+\frac{m(m-1/2)}{2},
+\]
+using $f\le1/2$ and $1+m\le2$; squaring, $(m+s)^2\ge1+m^2-m/2$, and $1+m^2-m/2-(m+m^2/2)=\frac12(1-m)(2-m)\ge0$, while $m+m^2/2\ge m(1+fm)$. So again $\psi'\le0$, $\psi$ is nonincreasing, and $c-r\ge\psi(\alpha)=J(m,f)$.
+
+\emph{Step 3: upper bounds.} By Lemma~\ref{lem:invariance}(b) and Theorem~\ref{th:restricted}, $D_\lambda(R_f)\le D_1(R_f)=\kappa(f)$, and $F(R_f)\le f$. The Kalai--Smorodinsky solution has $F=0\le f$ and $D_\lambda(\KS)=V(0,\lambda)$. For $f\ge1/5$ the rule $M$ of Section~\ref{sec:M} has $F(M)\le1/5\le f$ and $D_\lambda(M)=0.14/(1-0.3\lambda)$ by Theorem~\ref{th:M}.
+\end{proof}
+
+At $t=1/2$, $H(1/2,f,1)=\kappa(f)$, so Step~1 contains the lower bound of Theorem~\ref{th:restricted}. Table~\ref{tab:bounds} gives the bounds computed by \texttt{constants.py}. At $f=0$ the family $J$ is the gain example of Theorem~\ref{th:equal}: with $t=1/(1+m)$ one has $\alpha=\beta=t$ and $m+t=(1-t+t^2)/t$, so $J(m,0)=t/(1-t+t^2)-t=G(t)$, and $\sup_mJ(m,0)=C$. The bound $J$ does not depend on $\lambda$, because the contraction leaves the first player's ideal gain unchanged. At $\lambda=0$ it is the larger lower bound for small caps: by \texttt{constants.py} the two maxima cross at $f=0.0432$ (at $f=0.02$ the lower bound $0.1737$ in Table~\ref{tab:bounds} is the $J$ term, while $\max_tH=0.1634$); in the other computed cases the bound $H$ is larger.
+
+\begin{table}[t]
+\centering
+\caption{Lower bound $\max\{\max_tH,\max_mJ\}$ and upper bound of Proposition~\ref{prop:bounds} for $V(f,\lambda)$. Maxima over $t$ and $m$ computed by \texttt{constants.py} on a grid refined by golden-section search, rounded to four decimals. At $\lambda=1$ the bounds coincide (Theorem~\ref{th:restricted}).}
+\label{tab:bounds}
+\begin{tabular}{lcccccc}\toprule
+ & \multicolumn{2}{c}{$\lambda=0$} & \multicolumn{2}{c}{$\lambda=1/2$} & \multicolumn{2}{c}{$\lambda=1$}\\
+$f$ & lower & upper & lower & upper & lower & upper\\\midrule
+0.02 & 0.1737 & 0.1916 & 0.2133 & 0.2222 & 0.3200 & 0.3200\\
+0.05 & 0.1517 & 0.1916 & 0.2000 & 0.2222 & 0.3000 & 0.3000\\
+0.10 & 0.1335 & 0.1916 & 0.1778 & 0.2222 & 0.2667 & 0.2667\\
+0.15 & 0.1167 & 0.1916 & 0.1556 & 0.2222 & 0.2333 & 0.2333\\
+0.20 & 0.1000 & 0.1400 & 0.1333 & 0.1647 & 0.2000 & 0.2000\\
+0.25 & 0.0833 & 0.1400 & 0.1111 & 0.1647 & 0.1667 & 0.1667\\
+0.30 & 0.0667 & 0.1333 & 0.0889 & 0.1333 & 0.1333 & 0.1333\\
+0.35 & 0.0500 & 0.1000 & 0.0667 & 0.1000 & 0.1000 & 0.1000\\
+0.40 & 0.0333 & 0.0667 & 0.0444 & 0.0667 & 0.0667 & 0.0667\\
+0.45 & 0.0167 & 0.0333 & 0.0222 & 0.0333 & 0.0333 & 0.0333\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}\label{prop:Rf}
+For $(3-\sqrt7)/2\le f\le1/2$ and every $0\le\lambda\le1$, $D_\lambda(R_f)=\kappa(f)$. In particular, for $(3-\sqrt7)/2\le f<(1-3C)/2$ the rule $R_f$ has a larger worst change on the original scale than the Kalai--Smorodinsky solution, which also respects the cap $f$.
+\end{proposition}
+\begin{proof}
+Let $P=[0,1]^2\cap\{z_2\le1-z_1/2\}$, so $B(P)=(1,1)$ and the efficient points are $(r,1-r/2)$, $0\le r\le1$. The product $r(1-r/2)$ increases on $[0,1]$, so $\Nash(P)=(1,1/2)$ with gap $1/2>f$ for $f<1/2$. By Lemma~\ref{lem:Rf}(b), $R_f(P)=(a,b)$ with $a-(1-a/2)=f$: $a=2(1+f)/3$, $b=(2-f)/3\ge1/2$. Let $U=P\cap\{z_2\le b\}$; then $(a,b)\in U$, $B(U)=(1,b)$, and $\Nash(U)=(1,1/2)$ because the product still increases along the efficient points of $U$. Its gap in $U$ is $1-1/(2b)$, which is at most $f$ exactly when $2f^2-6f+1\le0$, that is, $f\ge(3-\sqrt7)/2$ in the range considered. Then $R_f(U)=(1,1/2)$ by Lemma~\ref{lem:Rf}(b), and the first player's change $1-a=\kappa(f)$ is divided by $(1-\lambda)\cdot1+\lambda\cdot1=1$. So $D_\lambda(R_f)\ge\kappa(f)$; the reverse inequality is Lemma~\ref{lem:invariance}(b) with Theorem~\ref{th:restricted}. For $f=1/2$ both sides are $0$. Finally $\kappa(f)>C=D_0(\KS)$ exactly when $f<(1-3C)/2$.
+\end{proof}
+
+By \texttt{constants.py}, $(3-\sqrt7)/2=0.177124344$ and $(1-3C)/2=0.212596122$. At $f=1/5$ the rule $R_{1/5}$ has $D_0(R_{1/5})=1/5>C$: optimality on the restricted scale does not settle the other scales.
+
+\section{A second rule at a cap of one fifth}\label{sec:M}
+\begin{definition}[The rule $M$]\label{def:M}
+Let $c=0.86$. For $S\in\Sc$ let $A(S)$ be the set of points $z\in\Gamma(S)$ with $|\delta(z,S)|\le1/5$ and $\max_i\sigma_i(z,S)\le c$. If $A(S)$ is nonempty, $M(S)$ is the point of $A(S)$ nearest to $\Nash(S)$ along $\Gamma(S)$; otherwise $M(S)=\KS(S)$.
+\end{definition}
+
+In words: start at the Nash point and move along the efficient boundary toward the Kalai--Smorodinsky point until the gap is at most $1/5$ and the larger share is at most $0.86$; if the Kalai--Smorodinsky shares exceed $0.86$, choose the Kalai--Smorodinsky point.
+
+\begin{lemma}[Properties of $M$]\label{lem:M}
+(a) $M\in\Rc$, $F(M)\le1/5$, $M(S)\in\Gamma(S)$, and both shares of $M(S)$ are at least $1/2$. (b) $A(S)$ is empty exactly when $k(S)>c$; if $\max_i\sigma_i(M(S),S)>c$, then $M(S)=\KS(S)$ and both shares equal $k(S)>c$. (c) Suppose $M(S)\ne\Nash(S)$ and $M(S)$ lies strictly to the left of $\Nash(S)$. Then $\delta(M(S),S)\ge0$ and at least one of the following holds: $\delta(M(S),S)=1/5$; $\sigma_1(M(S),S)=c$; or $M(S)=\KS(S)$ with $k(S)>c$. In each case $\sigma_1(M(S),S)\ge0.7$. The mirror statement holds when $M(S)$ lies strictly to the right of $\Nash(S)$.
+\end{lemma}
+\begin{proof}
+(a) and (b). By Lemma~\ref{lem:nashks}(d), moving along $\Gamma(S)$ from $\Nash(S)$ to $\KS(S)$ the gap and the larger share are nonincreasing, so $A(S)$ is a closed sub-arc ending at $\KS(S)$ if $k(S)\le c$, and empty if $k(S)>c$ (then every point of $\Gamma(S)$ has larger share at least $k(S)$). So $M$ is well defined, efficient and in $\Gamma(S)$; its shares are at least $1/2$ by Lemma~\ref{lem:nashks}(d); its gap is at most $1/5$, or $0$ at $\KS(S)$. The definition uses only shares and the points $\Nash$ and $\KS$, so $M$ is symmetric and scale invariant. If the larger share of $M(S)$ exceeds $c$, then $M(S)\notin A(S)$, so $A(S)$ is empty and $M(S)=\KS(S)$.
+
+(c) Since $M(S)\in\Gamma(S)$ lies strictly to the left of $\Nash(S)$, $\KS(S)$ lies at or to the left of $M(S)$ and $\delta(M(S),S)\ge0$, so the larger share is $\sigma_1$. If $A(S)$ is empty we are in the third case. Otherwise $M(S)$ is the end point of $A(S)$ toward $\Nash(S)$ and differs from $\Nash(S)$, so the points of $\Gamma(S)$ between them violate a constraint; by continuity (Lemma~\ref{lem:frontier}(c)) one constraint holds with equality at $M(S)$: $\delta=1/5$ or $\sigma_1=c$. In the first case $\sigma_1=\sigma_2+1/5\ge0.7$, and in the other two $\sigma_1\ge c$.
+\end{proof}
+
+\begin{theorem}\label{th:M}
+For every $0\le\lambda\le1$, $D_\lambda(M)=0.14/(1-0.3\lambda)$. In particular $D_1(M)=1/5=V(1/5,1)$ and $D_0(M)=0.14$.
+\end{theorem}
+\begin{proof}
+\emph{Step 1: reduction.} Let $(S,T)$ be eligible for $M$ with $p=M(S)\ne q=M(T)$; assume $B(S)=(1,1)$ and $q_1>p_1$, and use the notation of Lemma~\ref{lem:chords}. The first player's change divided by the weighted ideal is $Ag/w(A)$. If $Ag\le0.14$ and $g\le0.2$, then $Ag(1-0.3\lambda)\le0.14\,w(A)$ for all $\lambda\in[0,1]$, because both sides are affine in $\lambda$ and the inequality holds at $\lambda=0$ ($Ag\le0.14$) and at $\lambda=1$ ($0.7Ag\le0.14A$). The same holds for the second player with $Bh$ and $h$. So it suffices to show
+\[
+ g\le0.2,\qquad h\le0.2,\qquad Ag\le0.14,\qquad Bh\le0.14.
+\]
+Since $A,B\le1$, $g\le0.14$ implies the first and third, and $h\le0.14$ the second and fourth. By Lemma~\ref{lem:M}(a), $a,b,u,v\ge1/2$, so $x,y\ge1/2$; and $|\delta(p,S)|\le1/5$ gives $b\le a+1/5\le x+1/5$.
+
+\emph{Step 2 (Case 1): $v\ge c$.} Then $h=y-v\le1-c=0.14$. We show $v\ge u$: if $\max(u,v)>c$ then $q=\KS(T)$ by Lemma~\ref{lem:M}(b) and $u=v$; otherwise $u\le c\le v$. Suppose $g>0.14$. Then $x=u-g<1-0.14=c$, and $y>v\ge u>x$. If $p$ were at or to the right of $\Nash(S)$, Lemma~\ref{lem:chords}(iii) would give $h\ge(y/x)g>g>0.14$, a contradiction; so $p$ lies strictly to the left of $\Nash(S)$. As $a\le x<c$, the second and third alternatives of Lemma~\ref{lem:M}(c) are impossible, so $\delta(p,S)=1/5$: $b=a-0.2\le x-0.2$, and $x\ge a=b+0.2\ge0.7$. By (\ref{eq:outer}) and $B=b/y$, $h\ge(1-b)yg/(bx)\ge(1-b)ug/(bx)$, since $y>u$. Also $h=y-v\le1-u=1-x-g$. Hence $g\,[(1-b)u/(bx)+1]\le1-x$, that is,
+\[
+ g\le\frac{b(1-x)}{(1-b)(u/x)+b}.
+\]
+The function $(x-0.2)(1-x)$ is decreasing for $x\ge0.6$, and $b(1-x)\le(x-0.2)(1-x)$. If $x\ge0.75$, the denominator is at least $1$ (as $u>x$), so $g\le0.55\cdot0.25=0.1375$. If $0.7\le x<0.75$, then $b(1-x)\le0.5\cdot0.3=0.15$, $1-b\ge1-(x-0.2)>0.45$ and $u/x-1=g/x>0.14/0.75$, so the denominator $1+(1-b)(u/x-1)$ exceeds $1+0.45\cdot0.14/0.75=1.084$ and $g<0.15/1.084<0.1384$. Both contradict $g>0.14$. So $g\le0.14$ and $h\le0.14$.
+
+\emph{Step 3 (Case 2): $v<c$ and $q$ lies strictly to the right of $\Nash(T)$.} By the mirror statement of Lemma~\ref{lem:M}(c) for $T$, and since $v<c$ excludes its second and third alternatives, $v-u=1/5$; so $v=x+g+0.2$ and $1-v=0.8-x-g$. Put $\mu=h/y$. By (\ref{eq:inner}), $\mu(1-x)\le g$, and $\mu=1-v/y\le1-v=0.8-x-g$ because $y\le1$. Hence $\mu\le0.8-x-\mu(1-x)$, that is, $\mu\le(0.8-x)/(2-x)$; as $\mu>0$, this forces $x<0.8$. Then
+\[
+ h\le\mu\le\frac{0.8-x}{2-x}\le\frac{0.3}{1.5}=0.2,\qquad
+ Bh=b\mu\le\frac{(x+0.2)(0.8-x)}{2-x}\le0.14,
+\]
+where the first uses that $(0.8-x)/(2-x)$ decreases in $x$, and the second that $k(x)=(x+0.2)(0.8-x)/(2-x)$ has $k'(x)$ of the sign of $x^2-4x+1.36$, which is negative for $0.38\le x\le0.8$, with $k(1/2)=0.14$. For $g$: if $p$ lies strictly to the left of $\Nash(S)$, Lemma~\ref{lem:M}(c) gives $a\ge0.7$, hence $x\ge0.7$ and $g=v-0.2-x<0.86-0.2-0.7<0$, impossible. So $p$ lies at or to the right of $\Nash(S)$, and Lemma~\ref{lem:chords}(iii) gives $g\le xh/y=x\mu\le x(0.8-x-g)$, so
+\[
+ g\le\frac{x(0.8-x)}{1+x}\le\frac{0.5\cdot0.3}{1.5}=0.1,
+\]
+since the derivative of $x(0.8-x)/(1+x)$ has the sign of $0.8-2x-x^2<0$ for $x\ge1/2$.
+
+\emph{Step 4 (Case 3): $v<c$ and $q$ lies at or to the left of $\Nash(T)$.} If $u>c$, Lemma~\ref{lem:M}(b) would give $q=\KS(T)$ and $v=u>c$; so $u\le c$. Lemma~\ref{lem:chords}(iv) gives $h/g\le v/u<y/x$, so, as in Step~5 of the proof of Theorem~\ref{th:restricted}, $p$ lies strictly to the left of $\Nash(S)$. Since $a\le x<u\le c$, Lemma~\ref{lem:M}(c) gives $\delta(p,S)=1/5$: $b=a-0.2$ and $a\ge0.7$. Lemma~\ref{lem:combine} gives $g\le2b-1$, and $g=u-x\le c-a=0.66-b$. Adding the first to twice the second, $3g\le0.32$, so $g\le0.32/3<0.107$. By Lemma~\ref{lem:combine} and $x\ge a\ge0.7$,
+\[
+ h\le\frac{g}{x+2g}\le\frac{0.32/3}{0.7+0.64/3}<0.117.
+\]
+
+\emph{Step 5: sharpness.} Let $S$ be the hull of the origin, $(0,1)$, $(0.5,0.7)$ and $(1,0)$. The edge from $(0.5,0.7)$ to $(1,0)$ lies on $z_2=1.4(1-z_1)$, on which the product $1.4z_1(1-z_1)$ is largest at $z_1=0.5$, and on the edge from $(0,1)$ the product $z_1(1-0.6z_1)$ increases up to $z_1=0.5$; so $\Nash(S)=(0.5,0.7)$. Its shares are $0.5$ and $0.7$, with gap $0.2$ and larger share $0.7$, so $M(S)=(0.5,0.7)$. Let $T=S\cap\{z_2\le0.7\}$, so $B(T)=(1,0.7)$. The efficient points of $T$ are $(z_1,1.4(1-z_1))$ with $z_1\ge0.5$ and shares $z_1$ and $2(1-z_1)$; $\Nash(T)=(0.5,0.7)$ with gap $0.5$, and moving toward $\KS(T)$ (at $z_1=2/3$) the gap $2-3z_1$ reaches $0.2$ at $z_1=0.6$, where the larger share is $0.8\le c$. So $M(T)=(0.6,0.56)$. The second player's change $0.14$ is divided by $(1-\lambda)+0.7\lambda=1-0.3\lambda$.
+\end{proof}
+
+\section{Two scales at once}\label{sec:incompatible}
+Say that a rule \emph{keeps Nash under the cap} $f$ if $R(S)=\Nash(S)$ whenever $|\delta(\Nash(S),S)|\le f$. The rule $R_f$ does so; the rule $M$ does not. Call $R$ \emph{optimal on the scale} $\lambda$ at cap $f$ if $F(R)\le f$ and $D_\lambda(R)=V(f,\lambda)$.
+
+\begin{theorem}\label{th:incompatible}
+Let $f=1/5$ and let $R\in\Rc$ with $F(R)\le1/5$ be optimal on the restricted scale, $D_1(R)=1/5$. If $R$ keeps Nash under the cap, then for every $0\le\lambda<1$
+\[
+ D_\lambda(R)\ge\frac15>\frac{0.14}{1-0.3\lambda}\ge V(1/5,\lambda),
+\]
+so $R$ is optimal on no scale $\lambda<1$. Every rule optimal on both scales $\lambda=0$ and $\lambda=1$ chooses, on the problem $U$ below, a first gain at most $0.94$, although the Nash point of $U$, with first gain $1$, meets the cap.
+\end{theorem}
+\begin{proof}
+Let $R\in\Rc$ with $F(R)\le1/5$ and $D_1(R)=V(1/5,1)=1/5$ (Theorem~\ref{th:restricted}). Let $Q_0=\{z\in\Rr_+^2:z_1/2+z_2\le1\}$. Scaling the first coordinate by $1/2$ maps $Q_0$ to a symmetric triangle, so $R(Q_0)=(1,1/2)$. Let $P=Q_0\cap\{z_1\le1\}$ as in the proof of Proposition~\ref{prop:Rf}; then $(1,1/2)\in P$ and $B(P)=(1,1)$, $B_1(Q_0)=2$. By efficiency and the cap, $R(P)=(a,1-a/2)$ with $|3a/2-1|\le1/5$, so $a\le4/5$. The first player's change divided by $B_1(P)=1$ is $1-a\le D_1(R)=1/5$, so $a=4/5$ and $R(P)=(4/5,3/5)$.
+
+Let $U=P\cap\{z_2\le3/5\}$, so $(4/5,3/5)\in U$ and $B(U)=(1,3/5)$. As in the proof of Proposition~\ref{prop:Rf}, $\Nash(U)=(1,1/2)$, with shares $1$ and $5/6$ and gap $1/6\le1/5$. If $R$ keeps Nash under the cap, $R(U)=(1,1/2)$, and the first player's change on $(P,U)$ is $1/5$, divided by $(1-\lambda)B_1(P)+\lambda B_1(U)=1$ at every weight; so $D_\lambda(R)\ge1/5$. By Theorem~\ref{th:M}, $V(1/5,\lambda)\le D_\lambda(M)=0.14/(1-0.3\lambda)<1/5$ for $\lambda<1$. If $R$ is optimal on both scales, then $D_0(R)\le0.14$ and the first coordinate of $R(U)$ is at most $4/5+0.14=0.94$.
+\end{proof}
+
+\begin{proposition}\label{prop:interval}
+$\displaystyle \frac4{35}\le\inf\{D_0(R):R\in\Rc,\ F(R)\le1/5,\ D_1(R)=1/5\}\le\frac7{50}.$
+\end{proposition}
+\begin{proof}
+As in the proof of Theorem~\ref{th:incompatible}, every such rule has $R(P)=(4/5,3/5)$. Let $W=P\cap\{z_1\le4/5\}$, so $B(W)=(4/5,1)$ and $(4/5,3/5)\in W$. The efficient points of $W$ are $(4/5-z,3/5+z/2)$ with $0\le z\le4/5$, with shares $1-5z/4$ and $3/5+z/2$. Their difference is $2/5-7z/4$, so the cap requires $z\ge4/35$, and the first player's change divided by $B_1(P)=1$ is $z\ge4/35$. The upper bound is the rule $M$ (Theorem~\ref{th:M}).
+\end{proof}
+
+The hypothesis of Theorem~\ref{th:incompatible} is not empty: $R_{1/5}$ keeps Nash under the cap and has $D_1(R_{1/5})=1/5$; by Proposition~\ref{prop:Rf} its worst change is $1/5$ on every scale. The lower bound of Proposition~\ref{prop:interval} is attained on the pair $(P,W)$ by $M$, which chooses $(24/35,23/35)$ on $W$; the upper bound $7/50=D_0(M)$ comes from other pairs. By \texttt{constants.py}, $4/35=0.114285714$. Without the requirement $D_1(R)=1/5$, Proposition~\ref{prop:bounds} and Table~\ref{tab:bounds} give $0.1000\le V(1/5,0)\le0.14$.
+
+\section{Programs and exact checks}\label{sec:programs}
+The programs are in the folder \texttt{code} of the repository, and their outputs in \texttt{results}. The module \texttt{bargaining.py} represents a problem by its efficient vertices with rational coordinates and computes, in exact rational arithmetic, the Kalai--Smorodinsky point, $R_f$ (on each efficient edge the product is a concave quadratic, so the candidates are the vertices in the band, the stationary points and the intersections with the two lines $\delta=\pm f$), the rule $M$ and the changes $D_\lambda$ of a pair.
+
+\textbf{Grid polygons:} \texttt{grid\_check.py} takes all 1,107 problems whose efficient vertices have integer coordinates in $\{0,\ldots,6\}^2$, including rectangles, and all 354,928 ordered pairs of distinct problems with $T\subseteq S$. For $R_f$ at the eleven caps $f=0,0.05,\ldots,0.5$ there are 93,964 eligible combinations of pair and cap, of which 18,922 change the agreement (3,792 of them with both ideal gains smaller in $T$). On every changed pair it checks the inequalities of Lemma~\ref{lem:chords}, the bound of Theorem~\ref{th:restricted}, the bound $D_\lambda\le D_1$ at the weights $\lambda=0,0.1,\ldots,1$, and, at $f=0$, the gain bound $G(x)$ and the loss bound $H(t,0,\lambda)$ of Theorem~\ref{th:equal} for each player. The largest value of $D_1(R_f)$ on the grid equals $\kappa(f)$ at every cap. At $f=\lambda=0$ the grid maximum is $4/21$, below $C$; the grid cannot contain the irrational maximizer. For $M$ there are 8,752 eligible pairs and 3,400 changes; all satisfy the four inequalities of Step~1 of the proof of Theorem~\ref{th:M}, and the largest values are $D_0(M)=2/15$ and $D_1(M)=1/5$ on the grid. The rule $M$ differs from $R_{1/5}$ on 226 grid problems. The program also checks the share bounds of Lemma~\ref{lem:nashks}(d) and Lemmas~\ref{lem:Rf} and~\ref{lem:M} on every grid problem and every example of the paper: the lower bound of Theorem~\ref{th:restricted} at the eleven caps, the gain example of Theorem~\ref{th:equal} at six values of $t$, 6,050 inequalities for the bound $H$ (50 values of $t$, eleven caps, eleven weights), 1,925 inequalities for the bound $J$, Proposition~\ref{prop:Rf} (exactly 7 of the eleven caps satisfy $2f^2-6f+1\le0$), the sharpness of Theorem~\ref{th:M}, and the problems of Theorem~\ref{th:incompatible} and Proposition~\ref{prop:interval}. On $U$ the rule $M$ chooses $(10/11,6/11)$, a change of $6/55$ from $(4/5,3/5)$, and on $W$ it moves the first gain by exactly $4/35$.
+
+\textbf{Random polygons:} \texttt{random\_check.py} draws 1,000 outer problems with up to six efficient edges and random rational slopes and lengths (fixed seed). For each of the caps $0,1/10,1/5,1/3,9/20$ and one random cap, and for $M$, it forms inner problems by cutting the outer problem at the height or the first coordinate of the chosen point (the cuts used in all extremal examples above), at random levels above it, by random half-planes through the chosen point and beyond it, and by combinations of two cuts. Of 72,000 eligible pairs for $R_f$, 34,452 change the agreement; of 12,000 eligible pairs for $M$, 8,313 change. All satisfy Lemma~\ref{lem:chords} and the bounds of Theorems~\ref{th:restricted}, \ref{th:equal} and~\ref{th:M}; the largest ratio of $D_1(R_f)$ to $\kappa(f)$ is exactly $1$, and the largest ratios $D_0(M)/0.14$ and $D_1(M)/0.2$ are $0.998011$ and exactly $1$.
+
+\textbf{Constants:} \texttt{constants.py} computes, with 50-digit decimal arithmetic, the root $t^*$, $C$, $\lambda^*$, Table~\ref{tab:equal}, Table~\ref{tab:bounds} and the other decimal values quoted in the text.
+
+These computations check finite families; they are not proofs. The proofs are those of Sections~\ref{sec:geometry}--\ref{sec:incompatible}.
+
+\section{Limits}\label{sec:limits}
+\emph{Open values.} The exact value of $V(f,\lambda)$ for $0<f<1/2$ and $0\le\lambda<1$ is not determined; Proposition~\ref{prop:bounds} gives bounds, and at $f=1/5$, $\lambda=0$ they leave the interval $[0.1000,0.14]$. Whether some rule is optimal on every scale $\lambda$ at once for a given $0<f<1/2$ is open; Theorem~\ref{th:incompatible} shows only that at $f=1/5$ such a rule, if it exists, must sometimes reject a Nash agreement that meets the cap; it is proved for this cap only. The exact infimum in Proposition~\ref{prop:interval} is not determined.
+
+\emph{The rule $M$.} The constants $1/5$ and $0.86$ of the rule $M$ are chosen for the cap $1/5$; we do not study the corresponding rules for other caps, and $M$ is not shown to be optimal on any scale $\lambda<1$.
+
+\emph{The lower bounds.} The bounds $H$ and $J$ come from two families of contractions; at $\lambda=1$ they give the exact value, and we do not know whether they, or other contractions, give the exact value for $\lambda<1$.
+
+\emph{Measures.} The results depend on the chosen measures: the gap between shares as the measure of proportionality, the largest change over the two players, and the weighted mean of the two ideal gains as the scale. Other measures, for example changes relative to the gains themselves or distances in the plane, would give other values. The problems are two-player problems with a fixed disagreement point, compact, convex and downward closed, and the rules are required to be strongly efficient, symmetric and scale invariant; without symmetry or scale invariance the values can differ.
+
+\emph{Computations.} The exact checks of Section~\ref{sec:programs} cover finite families of polygons: the grid with coordinates in $\{0,\ldots,6\}$ and a finite random sample. The tables are computed values; the maxima in Table~\ref{tab:bounds} are found numerically on a refined grid.
+
+\emph{Earlier work.} Midpoint domination of the Nash solution (Lemma~\ref{lem:nashks}(b)) is attributed by Rachmilevitch (2014) to Sobel (1981); the comparison of a rule's change under contraction with that of the Kalai--Smorodinsky solution is due to Rachmilevitch (2014). The results have not yet been peer reviewed.
+
+\section{Conclusion}
+Proportionality and consistency can be traded at an exact rate on the restricted scale: a cap $f$ on the gap costs a worst change of $(1-2f)/3$, and the rule that maximizes the Nash product within the cap attains it. On other scales the answer depends on the scale. With equal shares the worst change of the Kalai--Smorodinsky solution is computed in closed form, and at the cap $1/5$ a modified rule does strictly better than the banded Nash rule on every scale except the restricted one, where both are optimal. At the cap $1/5$, a rule that is optimal on the restricted scale and keeps every Nash agreement that meets the cap is optimal on no other scale. Two questions remain: the exact value of $V(f,\lambda)$ for intermediate caps and scales, and whether a single rule can be optimal on every scale.
+
+\section{How this work was carried out}\label{sec:ai}
+
+{\sloppy The modeling work in this paper was carried out by the author with the use of two AI systems, Astra~6.3 (OpenAI) and Claude Fable~5.2 (Anthropic), under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue and set the standards of verification. Under that direction the AI systems were used to derive and check the proofs, to write the programs, to run the computations and to draft the text. The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments separately and corrected them where needed. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.\par}
+
+\textbf{Status of the claims:} \emph{Proved in the text:} Lemmas~\ref{lem:invariance}--\ref{lem:M}, Remarks~\ref{rem:ksiia} and~\ref{rem:reduction}, Theorems~\ref{th:restricted}--\ref{th:incompatible} and Propositions~\ref{prop:bounds}--\ref{prop:interval}. \emph{Proved and checked by exact computation on finite families:} Lemmas~\ref{lem:nashks}(d), \ref{lem:Rf}, \ref{lem:chords} and~\ref{lem:M}, Theorems~\ref{th:restricted}, \ref{th:equal} and~\ref{th:M}, the lower bounds of Proposition~\ref{prop:bounds} on their examples, and the examples of Proposition~\ref{prop:Rf}, Theorem~\ref{th:incompatible} and Proposition~\ref{prop:interval} (Section~\ref{sec:programs}). \emph{Computed:} the decimal values of $t^*$, $C$, $\lambda^*$ and Tables~\ref{tab:equal} and~\ref{tab:bounds}. \emph{Taken from the literature:} midpoint domination of the Nash solution (Sobel, 1981, as reported by Rachmilevitch, 2014; a proof is included) and the comparison with the Kalai--Smorodinsky solution under contraction (Rachmilevitch, 2014).
+
+\textbf{Limits:} They are listed in Section~\ref{sec:limits}. In short: the value $V(f,\lambda)$ is exact on the restricted scale and for equal shares, and only bounded for intermediate caps on other scales; whether a rule is optimal on every scale is open; the results depend on the chosen measures of proportionality and change.
+
+{\sloppy\textbf{Programs and saved outputs:} The programs and their saved outputs are at \url{https://github.com/tatashbar/price-of-consistency-bargaining}. Section~\ref{sec:programs} describes them, and the file \texttt{code/README.md} gives the command and the run time of each.\par}
+
+\begin{thebibliography}{99}
+\small
+
+\bibitem{bft11} Bertsimas, D., Farias, V. F., and Trichakis, N. (2011).
+The price of fairness.
+\emph{Operations Research}, 59(1), 17--31.
+\href{https://doi.org/10.1287/opre.1100.0865}{doi:10.1287/opre.1100.0865}.
+
+\bibitem{bft12} Bertsimas, D., Farias, V. F., and Trichakis, N. (2012).
+On the efficiency-fairness trade-off.
+\emph{Management Science}, 58(12), 2234--2250.
+\href{https://doi.org/10.1287/mnsc.1120.1549}{doi:10.1287/mnsc.1120.1549}.
+
+\bibitem{dubra} Dubra, J. (2001).
+An asymmetric Kalai--Smorodinsky solution.
+\emph{Economics Letters}, 73(2), 131--136.
+\href{https://doi.org/10.1016/S0165-1765(01)00426-8}{doi:10.1016/S0165-1765(01)00426-8}.
+
+\bibitem{ks} Kalai, E., and Smorodinsky, M. (1975).
+Other solutions to Nash's bargaining problem.
+\emph{Econometrica}, 43(3), 513--518.
+\href{https://doi.org/10.2307/1914280}{doi:10.2307/1914280}.
+
+\bibitem{nakamura} Nakamura, K. (2025).
+Weak independence of irrelevant alternatives and generalized Nash bargaining solutions.
+\href{https://arxiv.org/abs/2502.06157}{arXiv:2502.06157}.
+
+\bibitem{nalebuff} Nalebuff, B. (2021).
+A perspective-invariant approach to Nash bargaining.
+\emph{Management Science}, 67(1), 577--593.
+\href{https://doi.org/10.1287/mnsc.2019.3547}{doi:10.1287/mnsc.2019.3547}.
+
+\bibitem{nash} Nash, J. F. (1950).
+The bargaining problem.
+\emph{Econometrica}, 18(2), 155--162.
+\href{https://doi.org/10.2307/1907266}{doi:10.2307/1907266}.
+
+\bibitem{peters} Peters, H. (2026).
+On perspective invariance in bargaining.
+\emph{International Journal of Game Theory}, 55, article 14.
+\href{https://doi.org/10.1007/s00182-026-00988-0}{doi:10.1007/s00182-026-00988-0}.
+
+\bibitem{rach} Rachmilevitch, S. (2014).
+Bridging the gap between the Nash and Kalai--Smorodinsky bargaining solutions.
+\emph{Contributions to Game Theory and Management}, 7, 300--312.
+
+\bibitem{roth77} Roth, A. E. (1977).
+Independence of irrelevant alternatives, and solutions to Nash's bargaining problem.
+\emph{Journal of Economic Theory}, 16(2), 247--251.
+\href{https://doi.org/10.1016/0022-0531(77)90008-4}{doi:10.1016/0022-0531(77)90008-4}.
+As described by Rachmilevitch (2014).
+
+\bibitem{saglam} Saglam, I. (2017).
+Iterated Kalai--Smorodinsky--Nash compromise.
+\emph{Decisions in Economics and Finance}, 40(1--2), 335--349.
+\href{https://doi.org/10.1007/s10203-017-0203-y}{doi:10.1007/s10203-017-0203-y}.
+
+\bibitem{sobel81} Sobel, J. (1981).
+Distortion of utilities and the bargaining problem.
+\emph{Econometrica}, 49(3), 597--619.
+\href{https://doi.org/10.2307/1911514}{doi:10.2307/1911514}.
+As described by Rachmilevitch (2014).
+
+\bibitem{sobel01} Sobel, J. (2001).
+Manipulation of preferences and relative utilitarianism.
+\emph{Games and Economic Behavior}, 37(1), 196--215.
+\href{https://doi.org/10.1006/game.2000.0839}{doi:10.1006/game.2000.0839}.
+As described by Rachmilevitch (2014).
+
+\bibitem{stein} Steinerberger, S. (2026).
+A metric on solutions of the bargaining problem.
+\href{https://arxiv.org/abs/2610.32877}{arXiv:2610.32877}.
+
+\bibitem{thomson81} Thomson, W. (1981).
+A class of solutions to bargaining problems.
+\emph{Journal of Economic Theory}, 25(3), 431--441.
+\href{https://doi.org/10.1016/0022-0531(81)90041-7}{doi:10.1016/0022-0531(81)90041-7}.
+As described by Rachmilevitch (2014).
+
+\end{thebibliography}
+\end{document}

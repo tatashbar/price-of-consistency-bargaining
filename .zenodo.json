@@ -1,0 +1,25 @@
+{
+  "title": "The Price of Consistency in Two-Player Bargaining: Proportional Gains, Surviving Agreements and the Choice of Scale",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-16",
+  "creators": [
+    {
+      "name": "Atashbar, Tohid",
+      "orcid": "0009-0006-9907-2777"
+    }
+  ],
+  "description": "<p>How much must a two-player bargaining rule change its agreement when the feasible set shrinks but the agreement remains feasible? Independence of irrelevant alternatives requires no change; the Nash solution meets it, but it can give the two players very different fractions of their ideal gains. We cap the difference between these fractions (the gap) at f and measure the largest change of the agreement, player by player, divided by a weighted mean of the original and the restricted ideal gain, with weight lambda on the restricted ideal. Let V(f,lambda) be the smallest possible worst change over all efficient, symmetric and scale-invariant rules whose gap never exceeds f. We prove V(f,1) = (1-2f)/3 for 0 &le; f &le; 1/2, attained by the rule that maximizes the Nash product among agreements whose gap is at most f, and V(f,lambda) = 0 for f &ge; 1/2. For f = 0 the only admissible rule is the Kalai-Smorodinsky solution, and we compute V(0,lambda) in closed form for every weight; on the original scale it equals 0.19160... For intermediate caps we give lower and upper bounds. At f = 1/5 a second rule, which also caps the larger fraction at 0.86, has worst change 0.14/(1-0.3 lambda) for every lambda and is optimal on the restricted scale. At f = 1/5, a rule that is optimal on the restricted scale and keeps every Nash agreement that meets the cap is not optimal on any other scale.</p><p>Limits: the exact value of V(f,lambda) for 0 &lt; f &lt; 1/2 and lambda &lt; 1 is not determined (at f = 1/5 and lambda = 0 the bounds leave [0.1000, 0.14]); whether some rule is optimal on every scale at once is open, and the result on two scales is proved for f = 1/5 only; the results depend on the chosen measures of proportionality and change; the exact checks cover finite families of polygons, and the tables are computed values. The closest earlier work is Rachmilevitch (2014), who compares the change of a solution under contraction with that of the Kalai-Smorodinsky solution; midpoint domination of the Nash solution is due to Sobel (1981), as reported by Rachmilevitch.</p><p>The paper, its LaTeX source, the programs (Python 3.11.0, standard library only) and their saved outputs are at https://github.com/tatashbar/price-of-consistency-bargaining; the file code/README.md gives the command, the run time and the statement supported by each program.</p><p><strong>How this work was carried out.</strong> The modeling work in this paper was carried out by the author with the use of two AI systems, Astra 6.3 (OpenAI) and Claude Fable 5.2 (Anthropic), under the author's direction and step-by-step guidance. The author has read the statements of the results and followed the overall structure of the proofs, but has not checked every argument line by line. The line-by-line verification was delegated to a second AI system, Claude Fable 5.2, which checked the arguments separately and corrected them where needed. The author is responsible for the content and for any errors. Not yet peer reviewed.</p><p>The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.</p><p>Licence: paper and saved outputs CC BY 4.0; programs MIT.</p>",
+  "keywords": [
+    "bargaining",
+    "independence of irrelevant alternatives",
+    "Nash solution",
+    "Kalai-Smorodinsky solution",
+    "relative gains",
+    "quantitative axioms"
+  ],
+  "access_right": "open",
+  "language": "eng",
+  "license": "cc-by-4.0",
+  "version": "1.0"
+}

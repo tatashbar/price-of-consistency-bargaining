@@ -1,6 +1,7 @@
 # The Price of Consistency in Two-Player Bargaining: Proportional Gains, Surviving Agreements and the Choice of Scale
 
 Tohid Atashbar. Version 1.0, 16 December 2026. Not yet peer reviewed.
+DOI: https://doi.org/10.5281/zenodo.25264183 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.25264184
 
 ## What this is
 

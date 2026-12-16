@@ -1,0 +1,9 @@
+random outer problems: 1000 (seed 20261216)
+R_f pairs: 72000
+R_f changed: 34452
+M pairs: 12000
+M changed: 8313
+Theorem 1: largest D_1(R_f)/((1-2f)/3): 1.000000 (equal to 1 exactly)
+Theorem 3: largest D_0(M)/0.14: 0.998011
+Theorem 3: largest D_1(M)/0.20: 1.000000 (equal to 1 exactly)
+all random checks passed (Lemmas 3(d) and 6, Theorems 1-3)

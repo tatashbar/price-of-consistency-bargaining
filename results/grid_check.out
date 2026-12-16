@@ -1,0 +1,34 @@
+Part 1. Grid polygons with efficient vertices in {0,...,6}^2
+problems: 1107
+nested pairs: 354928
+R_f: eligible (pair, cap): 93964
+M: eligible: 8752
+R_f: changed: 18922
+R_f: changed, both ideals smaller: 3792
+M: changed: 3400
+M differs from R_1/5 on 226 problems
+largest D_lambda(R_f) on the grid, by cap f, at lambda = 0, 1/2, 1:
+  0 4/21 2/9 1/3
+  1/20 13/70 1/5 3/10
+  1/10 19/105 1/5 4/15
+  3/20 37/210 37/210 7/30
+  1/5 6/35 6/35 1/5
+  1/4 1/6 1/6 1/6
+  3/10 2/15 2/15 2/15
+  7/20 1/10 1/10 1/10
+  2/5 1/15 1/15 1/15
+  9/20 1/30 1/30 1/30
+  1/2 0 0 0
+largest D_0(M) = 2/15  largest D_1(M) = 1/5
+all grid checks passed (Lemmas 3, 5, 6 and 8, Theorem 1 at 11 caps, Theorem 2 at 11 weights, Theorem 3)
+
+Part 2. Examples of the paper
+Theorem 1 example: D_1 = (1-2f)/3 on the capped triangle at all 11 caps
+Theorem 2 gain example: change G(t) for t in {1/2, 3/5, 16/25, 7/10, 9/10, 99/100}
+Lower bound H: 6050 inequalities on the symmetric example
+Lower bound J: 1925 inequalities on the tilted squares (rule R_f)
+Proposition 2: R_f keeps Nash on the capped problem exactly for 2f^2-6f+1 <= 0 (7 of the 11 caps), and then D_lambda = (1-2f)/3 at all 11 weights
+Theorem 3 sharpness: change 0.14/(1-0.3 lambda) at all 11 weights
+Theorem 4: on U, Nash has shares (1, 5/6); keeping it gives D_0 >= 1/5; M chooses (10/11, 6/11) with D_0 change 6/55
+Proposition 3: on P cut at x = 4/5 every fair choice moves the first gain by at least 4/35 and M moves by 4/35
+all examples passed
